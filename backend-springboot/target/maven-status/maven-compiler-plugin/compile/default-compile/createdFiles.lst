@@ -1,0 +1,15 @@
+com\skillx\dto\AuthRequest.class
+com\skillx\config\SecurityConfig.class
+com\skillx\dto\UserResponse.class
+com\skillx\repository\UserRepository.class
+com\skillx\model\User.class
+com\skillx\controller\ProfileController.class
+com\skillx\controller\DebugController.class
+com\skillx\config\AppConfig.class
+com\skillx\SkillxApplication.class
+com\skillx\service\AuthService.class
+com\skillx\dto\RegisterRequest.class
+com\skillx\controller\AuthController.class
+com\skillx\service\UserService.class
+com\skillx\service\JwtService.class
+com\skillx\dto\AuthResponse.class
