@@ -7,10 +7,15 @@ if (!MONGODB_URI) {
 }
 console.log("Connecting to MongoDB...", MONGODB_URI);
 
-let cached = (global as any).mongoose;
+interface MongooseCache {
+  conn: typeof mongoose | null;
+  promise: Promise<typeof mongoose> | null;
+}
+
+let cached = (globalThis as unknown as { mongoose: MongooseCache }).mongoose;
 
 if (!cached) {
-  cached = (global as any).mongoose = { conn: null, promise: null };
+  cached = (globalThis as unknown as { mongoose: MongooseCache }).mongoose = { conn: null, promise: null };
 }
 
 export async function dbConnect(): Promise<typeof mongoose> {

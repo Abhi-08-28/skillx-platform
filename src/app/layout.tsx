@@ -16,9 +16,9 @@ import {
   Input,
   Button,
 } from "@chakra-ui/react";
+import { ReactNode } from "react";
 import { MoonIcon, SearchIcon, SunIcon } from "@chakra-ui/icons";
 import LinkNext from "next/link";
-import { ReactNode } from "react";
 import "./globals.css";
 
 const theme = extendTheme({
@@ -28,13 +28,17 @@ const theme = extendTheme({
   },
 });
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function RootLayout({
+  children, 
+}: {
+  children: ReactNode;
+}) {
   return (
     <html lang="en">
       <body>
         <ChakraProvider theme={theme}>
           <Navbar />
-          <Box p={4}>{children}</Box>
+          {children}
         </ChakraProvider>
       </body>
     </html>
@@ -43,7 +47,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 
 function Navbar() {
   const { colorMode, toggleColorMode } = useColorMode();
-  const bg = useColorModeValue("rgba(255, 255, 255, 0.7)", "rgba(26, 32, 44, 0.8)");
+  const bg = useColorModeValue(
+    "rgba(255, 255, 255, 0.7)",
+    "rgba(26, 32, 44, 0.8)"
+  );
   const borderColor = useColorModeValue("gray.200", "gray.700");
 
   return (
@@ -60,32 +67,42 @@ function Navbar() {
       justify="space-between"
       align="center"
     >
-      <Heading size="md" color="teal.400">SkillX</Heading>
- {/* SEARCH BAR */}
-        <Box  maxW="container.xl" mx="auto">
-          <InputGroup size="lg" boxShadow="lg" bg="whiteAlpha.200" borderRadius="md" overflow="hidden">
-            <InputLeftElement pointerEvents="none" children={<SearchIcon color="pink.300" />} />
-            <Input
-              placeholder="What do you want to learn?"
-              bg="whiteAlpha.300"
-              _placeholder={{ color: "pink.200" }}
-              border="none"
-              focusBorderColor="pink.400"
-              fontSize="lg"
-              color="white"
-            />
-            <Button
-              colorScheme="pink"
-              ml={2}
-              fontWeight="bold"
-              px={6}
-              borderRadius="md"
-              _hover={{ bg: "pink.600" }}
-            >
-              Search
-            </Button>
-          </InputGroup>
-        </Box>
+      <Heading size="md" color="teal.400">
+        SkillX
+      </Heading>
+      {/* SEARCH BAR */}
+      <Box maxW="container.xl" mx="auto">
+        <InputGroup
+          size="lg"
+          boxShadow="lg"
+          bg="whiteAlpha.200"
+          borderRadius="md"
+          overflow="hidden"
+        >
+         <InputLeftElement pointerEvents="none">
+  <SearchIcon color="pink.300" />
+</InputLeftElement>
+          <Input
+            placeholder="What do you want to learn?"
+            bg="whiteAlpha.300"
+            _placeholder={{ color: "pink.200" }}
+            border="none"
+            focusBorderColor="pink.400"
+            fontSize="lg"
+            color="white"
+          />
+          <Button
+            colorScheme="pink"
+            ml={2}
+            fontWeight="bold"
+            px={6}
+            borderRadius="md"
+            _hover={{ bg: "pink.600" }}
+          >
+            Search
+          </Button>
+        </InputGroup>
+      </Box>
       <Flex gap={4} align="center">
         <Link as={LinkNext} href="/">
           Home
@@ -109,3 +126,4 @@ function Navbar() {
     </Flex>
   );
 }
+

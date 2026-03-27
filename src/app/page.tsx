@@ -14,13 +14,10 @@ import {
   Link,
   Stack,
   IconButton,
-  InputGroup,
-  InputLeftElement,
-  Input,
 } from "@chakra-ui/react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FaTwitter, FaFacebook, FaInstagram } from "react-icons/fa";
-import { SearchIcon } from "@chakra-ui/icons";
+
 import { useRouter } from "next/navigation";
 
 const MotionBox = motion(Box);

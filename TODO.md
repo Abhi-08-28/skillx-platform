@@ -1,12 +1,13 @@
-# TODO: Complete SkillX Backend Fixes - PasswordEncoder & JWT Config ✅
+# ESLint Fixes Progress
 
-## Previous:
-- [x] PasswordEncoder bean enabled
-- [x] Maven clean/compile success
-- [x] Server run success (startup fixed)
+## Plan Steps:
+- [x] 1. Fix src/app/api/signin/route.ts (unused catch)
+- [x] 2. Fix src/app/layout.tsx (children prop)
+- [ ] 3. Fix src/app/login/page.tsx (2x any)
+- [x] 4. Fix src/app/profile/[id]/ProfileClient.tsx (unused import + catch)
+- [ ] 5. Fix src/app/register/page.tsx (2x any)
+- [ ] 6. Verify with `npm run lint`
+- [ ] 7. Complete
 
-## JWT Property Fix:
-- [ ] 1. Edit JwtService.java - Fix @Value prefixes from 'spring.jwt.*' to 'jwt.*'
-- [ ] 2. cd backend-springboot && mvn clean compile
-- [ ] 3. cd backend-springboot && mvn spring-boot:run  
-- [ ] 4. Test login/profile from frontend (no JSON parse error)
+Current step: 3/7
+

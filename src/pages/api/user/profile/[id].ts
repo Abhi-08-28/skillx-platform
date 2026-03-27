@@ -19,7 +19,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   try {
-    const decoded: any = jwt.verify(token, process.env.JWT_SECRET!);
+    const decoded = jwt.verify(token, process.env.JWT_SECRET!) as { userId: string };
 
     if (decoded.userId !== id) {
       return res.status(403).json({ message: "Unauthorized access" });
@@ -33,13 +33,13 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     }
 
     res.status(200).json(user);
-  } catch (err: any) {
-    console.error(err);
+  } catch (err: unknown) {
+  console.error(err);
 
-    if (err.name === "TokenExpiredError") {
-      return res.status(401).json({ message: "Token expired" });
-    }
-
-    res.status(401).json({ message: "Invalid token" });
+  if (err instanceof Error && err.name === "TokenExpiredError") {
+    return res.status(401).json({ message: "Token expired" });
   }
+
+  return res.status(401).json({ message: "Invalid token" });
+}
 }

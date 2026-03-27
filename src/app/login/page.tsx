@@ -23,7 +23,7 @@ interface LoginResponse {
   refreshToken: string;
   user: {
     id: string;
-    [key: string]: any;
+    [key: string]: unknown;
   };
 }
 
@@ -99,13 +99,13 @@ export default function LoginPage() {
       // ✅ REDIRECT (NO EXTRA API CALL HERE)
       router.push(`/profile/${user.id}`);
 
-    } catch (error: any) {
-      console.error("❌ Login failed:", error?.response?.data || error.message);
+    } catch (error: unknown) {
+      console.error("❌ Login failed:", error);
 
       toast({
         title: "Invalid credentials",
         description:
-          error?.response?.data?.message || "Login failed",
+          (error as Error).message || "Login failed",
         status: "error",
         duration: 4000,
         isClosable: true,

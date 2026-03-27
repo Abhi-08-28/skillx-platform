@@ -4,8 +4,7 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import type { NextApiRequest, NextApiResponse } from "next";
 
-const JWT_SECRET = process.env.JWT_SECRET;
-const JWT_REFRESH_SECRET = process.env.JWT_REFRESH_SECRET;
+
 interface RegisterRequestBody {
   name: string;
   username: string;

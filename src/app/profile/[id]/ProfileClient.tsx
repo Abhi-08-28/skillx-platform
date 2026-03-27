@@ -10,9 +10,7 @@ import {
   Text,
   Tag,
   Icon,
-  Divider,
   SimpleGrid,
-  useBreakpointValue,
   useToast,
 } from "@chakra-ui/react";
 import { FaRupeeSign, FaGem, FaStar } from "react-icons/fa";
@@ -34,9 +32,22 @@ const SectionWrapper = ({ children }: { children: React.ReactNode }) => (
 
 export default function ProfileClient({ id }: { id: string }) {
   const toast = useToast();
-  const isMobile = useBreakpointValue({ base: true, md: false });
 
-  const [user, setUser] = useState<any>(null);
+  interface UserProfile {
+    name?: string;
+    username?: string;
+    photoUrl?: string;
+    rating?: number;
+    bio?: string;
+    phone?: string;
+    email?: string;
+    skills?: string[];
+    skillsWantToLearn?: string[];
+    credits?: number;
+    earnings?: number;
+  }
+
+  const [user, setUser] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -105,18 +116,18 @@ export default function ProfileClient({ id }: { id: string }) {
         let data;
         try {
           data = await response.json();
-        } catch (err) {
-          console.error("Invalid JSON response");
+        } catch (error: unknown) {
+          console.error("Invalid JSON response:", error);
           throw new Error("Invalid server response");
         }
 
         setUser(data);
-      } catch (error: any) {
-        console.error("Error fetching profile:", error.message);
+      } catch (error: unknown) {
+        console.error("Error fetching profile:", (error as Error).message);
 
         toast({
           title: "Error",
-          description: error.message,
+          description: (error as Error).message,
           status: "error",
           duration: 3000,
           isClosable: true,

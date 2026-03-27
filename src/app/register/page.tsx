@@ -140,7 +140,7 @@ export default function RegisterPage() {
 );
       console.log("Response from registration:", response);
 
-      const data = response.data as { user: any; accessToken: string; refreshToken: string };
+      const data = response.data as { user: { id: string }; accessToken: string; refreshToken: string };
       localStorage.setItem("accessToken", data.accessToken);
       localStorage.setItem("refreshToken", data.refreshToken);
       localStorage.setItem("userId", data.user.id);
@@ -165,11 +165,11 @@ export default function RegisterPage() {
       setSkillsHaveInput("");
       setSkillsWant([]);
       setSkillsWantInput("");
-    } catch (error: any) {
+    } catch (error: unknown) {
       toast({
         title: "Registration failed!",
         description:
-          error?.response?.data?.message ||
+          (error as Error).message ||
           "User may already exist or server error.",
         status: "error",
         duration: 4000,
